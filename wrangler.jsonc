@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "op1-portfolio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-23",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SPOTIFY_KV",
+      "id": "1d6772a18ad54ce88ea87258c2d13e3e"
+    }
+  ],
+  "vars": {
+    "SPOTIFY_REDIRECT_URI": "https://daksana.online/callback"
+  },
+  "routes": [
+    {
+      "pattern": "daksana.online/*",
+      "zone_name": "daksana.online"
+    },
+    {
+      "pattern": "www.daksana.online/*",
+      "zone_name": "daksana.online"
+    }
+  ]
+}
